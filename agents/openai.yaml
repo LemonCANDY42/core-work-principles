@@ -1,7 +1,7 @@
 interface:
   display_name: "Core Work Principles"
-  short_description: "Frame non-trivial work before acting"
-  default_prompt: "Use $core-work-principles to frame this non-trivial task before execution."
+  short_description: "Frame and restore execution convergence"
+  default_prompt: "Use $core-work-principles to frame or restore a reliable execution boundary before proceeding."
 
 policy:
   allow_implicit_invocation: true
