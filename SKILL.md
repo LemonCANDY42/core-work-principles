@@ -1,6 +1,6 @@
 ---
 name: core-work-principles
-description: "Frame, challenge, or reframe execution when an ambiguous or high-risk implementation task lacks a clear outcome, source of truth, hard constraints, or verification gate; when a material state, lifecycle, concurrency, data-contract, cross-layer, performance, platform, or release design needs independent challenge before implementation; or when a supposedly closing task repeatedly reopens, invalidates expensive artifacts, or exposes historical or partially completed state failures. Do not trigger merely because work is cross-module, stateful, user-visible, or long-running; not for reviewing or explaining this skill, ordinary analysis or reporting, simple commands, mechanical edits, or work governed by a narrower procedure."
+description: "Frame, challenge, or reframe execution when an ambiguous or high-risk implementation task lacks a clear outcome, source of truth, hard constraints, or verification gate; when a material state, lifecycle, concurrency, data-contract, cross-layer, performance, platform, or release design needs independent challenge before implementation; before such work generates a costly build, deployment, migration, model, release, or external artifact; or when a supposedly closing task repeatedly reopens, invalidates expensive artifacts, or exposes historical or partially completed state failures. Do not trigger merely because work is cross-module, stateful, user-visible, or long-running; not for reviewing or explaining this skill, ordinary analysis or reporting, simple commands, mechanical edits, or work governed by a narrower procedure."
 ---
 
 # Core Work Principles
@@ -39,8 +39,24 @@ Before implementation:
 3. Ask each challenge to seek counterexamples, missing states, ownership conflicts, and invalid assumptions rather than general agreement.
 4. Resolve material findings and revise the frame before implementation. If review is unavailable, perform the same adversarial self-review and disclose that fallback.
 
+For stateful or multi-stage work, turn the design into the smallest useful scenario
+matrix. Include materially distinct initial or historical states, source-of-truth
+or upstream authority, transition or outcome, and lifecycle interruption or retry.
+Map each required case to an executable check, production-safe probe, or explicit
+evidence gap; aggregate test counts are not a substitute.
+
 Skip this gate for mechanical or low-risk, no-behavior changes, and do not repeat
 it when a narrower procedure already provides an equivalent challenge.
+
+## Gate Expensive Artifacts
+
+Before generating a costly build, deployment, migration, model, release, or
+external artifact:
+
+1. Confirm the accepted outcome, current plan, implementation, evidence, and candidate identity still describe the same target.
+2. Run the cheapest upstream proofs that could invalidate it, including relevant state, contract, persistence, historical or partial-state, integration, and environment checks.
+3. State the evidence that permits generation and the findings that would invalidate the artifact.
+4. Do not proceed with unresolved blocking evidence gaps. If required proof can only be collected afterward, label the artifact provisional and minimize dependent work.
 
 ## Reframe When Work Stops Converging
 
