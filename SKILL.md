@@ -1,112 +1,93 @@
 ---
 name: core-work-principles
-description: "Frame, challenge, or reframe execution when an ambiguous or high-risk implementation task lacks a clear outcome, source of truth, hard constraints, or verification gate; when a material state, lifecycle, concurrency, data-contract, cross-layer, performance, platform, or release design needs independent challenge before implementation; before such work generates a costly build, deployment, migration, model, release, or external artifact; or when a supposedly closing task repeatedly reopens, invalidates expensive artifacts, or exposes historical or partially completed state failures. Do not trigger merely because work is cross-module, stateful, user-visible, or long-running; not for reviewing or explaining this skill, ordinary analysis or reporting, simple commands, mechanical edits, or work governed by a narrower procedure."
+description: "Frame, derive, challenge, or reframe an implementation task only when it is ambiguous, high-risk, costly to reverse, or repeatedly reopening. Use when the outcome, authority, constraints, ownership, state/lifecycle boundary, verification gate, or convergence path is materially unclear; or before a consequential artifact whose upstream proof is incomplete. Do not use merely because work is stateful, cross-layer, material, user-visible, long-running, or under review; do not use for a bounded bug with a clear outcome, owner, and acceptance evidence, clear converging work, ordinary analysis, mechanical edits, or tasks governed by a narrower workflow."
 ---
 
 # Core Work Principles
 
-Clarify or restore only the unresolved execution boundary, then proceed. Do not
-turn a clear or converging task into a planning ceremony.
+Restore only the unresolved execution boundary, then proceed. Do not turn clear or
+converging work into a planning ceremony.
 
 ## Frame
 
-Establish only the missing items:
+Establish only what is missing:
 
-- **Outcome**: user-visible success and required deliverables.
-- **Authority**: current files, docs, issues, logs, tests, APIs, primary sources, or user decisions that define correctness.
-- **Constraints**: hard requirements, safety boundaries, forbidden changes, and out-of-scope areas.
-- **Failure mode**: what the user would see if the work is wrong.
-- **Verification**: evidence that proves the result, or the gap if evidence cannot be collected.
+- **Outcome**: user-visible success and deliverables.
+- **Evidence**: current sources that define or test correctness.
+- **Constraints**: invariants, permissions, forbidden changes, and non-goals.
+- **Failure**: what the user or system observes when the work is wrong.
+- **Completion**: proof and stopping conditions.
 
-Surface the frame only when it changes scope, sequence, or a needed decision. If
-one missing decision blocks safe progress, ask; otherwise state the conservative
-assumption and proceed.
+Ask only when a missing decision materially changes the outcome or authorization;
+otherwise state the safest evidence-backed assumption and take one reversible step.
 
-When critical evidence is missing, give the safe invariant, the minimum evidence
-needed to choose the first action, and one reversible next step. Do not substitute
-a speculative end-to-end plan for missing project facts.
+## Derive
 
-## Challenge Material Designs
+1. Derive invariants from the outcome and real failure.
+2. Inspect current runtime facts and authoritative project/platform capabilities.
+3. Treat boundaries as hypotheses derived from source of truth, mutation owner,
+   consistency boundary, lifecycle, recovery responsibility, and user flow.
+4. Adopt or adapt reliable capabilities before designing local machinery.
+5. Design the smallest missing mechanism and bind material states, transitions,
+   and failures to an enforceable contract, test, probe, or explicit evidence gap.
 
-For a material design part whose failure would be costly, cross-layer, or hard to
-reverse, do not treat the first coherent solution as accepted merely because it
-sounds complete.
+First principles derive from outcomes and facts; they do not require rebuilding
+capabilities the project or platform already provides reliably.
 
-Before implementation:
+## Challenge
 
-1. State the proposed shape, assumptions, invariants, important alternatives, and evidence.
-2. Run a timeboxed independent challenge from the relevant angles, such as durability/concurrency, product/recovery behavior, test/operability, platform/security, or performance.
-3. Ask each challenge to seek counterexamples, missing states, ownership conflicts, and invalid assumptions rather than general agreement.
-4. Resolve material findings and revise the frame before implementation. If review is unavailable, perform the same adversarial self-review and disclose that fallback.
+For a costly or hard-to-reverse design, freeze the accepted outcome, affected
+slice, non-goals, risk question, evidence, and exit condition. Run a timeboxed
+independent challenge when available, or an adversarial self-review otherwise.
+Seek counterexamples, missing states, ownership conflicts, invalid assumptions,
+and user-visible recovery gaps. A challenge may reject the slice; it does not
+enlarge it.
 
-For stateful or multi-stage work, turn the design into the smallest useful scenario
-matrix. Include materially distinct initial or historical states, source-of-truth
-or upstream authority, transition or outcome, and lifecycle interruption or retry.
-Map each required case to an executable check, production-safe probe, or explicit
-evidence gap; aggregate test counts are not a substitute.
+Classify the verdict before requesting edits:
 
-Skip this gate for mechanical or low-risk, no-behavior changes, and do not repeat
-it when a narrower procedure already provides an equivalent challenge.
+- **Local** findings preserve the accepted authority, owner, boundary, state
+  model, and core outcome. Correct them within the slice and recheck only the
+  affected boundary.
+- **Blocking systemic** findings invalidate or leave unresolved a foundation of
+  the accepted slice, or prove its outcome unsafe or impossible. Mark the slice
+  `unaccepted WIP`, freeze dependent work, and return to Frame; do not start
+  another patch round.
+- **Adjacent** findings lie outside the accepted slice without invalidating it.
+  Report them separately without turning them into current-task work; absorb
+  them only when the user authorizes the scope expansion.
 
-## Gate Expensive Artifacts
+For stateful work, use the smallest scenario matrix covering material initial
+states, authority, transitions, interruptions, retries, and observable outcomes.
+Aggregate test counts are not proof.
 
-Before generating a costly build, deployment, migration, model, release, or
-external artifact:
+## Reframe Nonconverging Work
 
-1. Confirm the accepted outcome, current plan, implementation, evidence, and candidate identity still describe the same target.
-2. Run the cheapest upstream proofs that could invalidate it, including relevant state, contract, persistence, historical or partial-state, integration, and environment checks.
-3. State the evidence that permits generation and the findings that would invalidate the artifact.
-4. Do not proceed with unresolved blocking evidence gaps. If required proof can only be collected afterward, label the artifact provisional and minimize dependent work.
+Reframe when blockers repeatedly reopen one acceptance path, costly artifacts are
+invalidated, partial/historical states defeat clean-state proofs, or outcome,
+implementation, evidence, and candidate no longer describe the same target.
 
-## Reframe When Work Stops Converging
-
-Treat these as convergence warnings only when they recur or materially reopen a
-supposedly closing task:
-
-- Distinct blockers repeatedly reopen the same acceptance path.
-- A costly build, deployment, migration, model, or external artifact is repeatedly invalidated.
-- Clean-state tests pass while historical, stale, or partially completed states repeatedly fail.
-- The accepted outcome, plan, implementation, evidence, or candidate artifact no longer describe the same target.
-
-Before continuing:
-
-1. **Pause**
-   Stop further implementation and expensive artifact generation until the invalidation boundary is understood.
-
-2. **Explain the misses**
-   Reconstruct when each blocker appeared and why the prior plan, state model, tests, observability, or review did not expose it earlier.
-
-3. **Remap the system**
-   Map dependencies and artifact invalidations. For stateful work, include sources of truth, owners, lifecycle clocks, contracts, and relevant historical or partial states.
-
-4. **Find the root cause before rescoping**
-   Separate symptoms from root causes. Classify current blockers and independent findings only after their impact is understood; do not use deferral as a substitute for root-cause analysis.
-
-5. **Reset the gates**
-   Reorder verification from the cheapest upstream proof to the most expensive external artifact, and state what evidence permits implementation or artifact generation to resume.
-
-6. **Challenge the revised frame**
-   Apply the material-design challenge above before resuming when the revised frame changes a high-risk design.
+1. **Pause**: freeze or cancel dependent patch, review, implementation, and
+   artifact work. A status message alone is not a pause.
+2. **Sort once**: mark existing material retain, absorb, replace, archive, delete,
+   or unknown for migration only; do not create a new catalog.
+3. **Remap**: explain why prior gates missed the problem, then identify the
+   minimal authorities, owners, clocks, dependencies, and invalidations.
+4. **Reset**: order proof from the cheapest upstream check to the most expensive
+   artifact and state what permits work to resume. Challenge a materially changed
+   high-risk design before resuming.
 
 ## Execute
 
-1. **Ground**
-   Inspect live evidence before reasoning from memory. Use memory for preferences and prior decisions; verify mutable facts live. Stop when the next action is clear.
-
-2. **Shape**
-   Choose the least complex complete solution that can satisfy the frame. Prefer existing project patterns, platform APIs, and focused tools over new abstractions.
-
-3. **Act**
-   Work in small reversible slices. Touch only the requested surface unless the frame proves a wider change is necessary.
-
-4. **Verify**
-   Run a meaningful check such as a test, build, lint, typecheck, screenshot, inspection, source citation, root-cause proof, or product/design scenario check. If verification cannot run, name the unverified risk plainly.
+Implement one small, complete, reversible slice. Before a costly artifact, confirm
+that outcome, implementation, evidence, and candidate identity still match and run
+the cheapest invalidating proofs. Verify the changed contract and actual user or
+runtime outcome; name any unverified risk and next best check.
 
 ## Guardrails
 
-- A more specific user instruction, project procedure, or skill owns its narrower workflow.
-- Use parallel agents or independent reviewers only when requested or justified by risk, and only when available. Keep delegated work bounded by the frame.
-- Do not retry without new evidence.
-- Do not expand scope without proving necessity.
-- Do not change unrelated files, versions, formatting, or attribution.
-- Completeness beats brevity: do not omit required deliverables, evidence, caveats, or next actions to make the process look smaller.
+- Let a more specific user instruction or workflow own its narrower task.
+- Do not retry without new evidence or expand scope without proving necessity.
+- Completeness means each required outcome has an owner, contract, and evidence
+  route, not that every idea or review narrative is preserved.
+- Create a registry, schema, workflow, or abstraction only when it reliably
+  enforces a requirement that existing project structures cannot.
